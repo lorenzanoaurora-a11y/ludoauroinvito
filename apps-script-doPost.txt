@@ -1,0 +1,31 @@
+const SHEET_ID = '1uGAGN7XpqIppLuqHQjf2awPgtpDGVqzPpRSvkrh7f_0';
+
+function doPost(e) {
+  try {
+    const sheet = SpreadsheetApp.openById(SHEET_ID).getSheets()[0];
+    const dati = (e && e.parameter) ? e.parameter : {};
+    const nome = (dati.nome || '').trim();
+    const email = (dati.email || '').trim(); // facoltativa, come nel modulo Figma
+    const partecipazione = (dati.partecipazione || '').trim();
+    const comunicazioni = (dati.comunicazioni || '').trim();
+
+    if (!nome || !partecipazione) {
+      throw new Error('Nome e partecipazione sono obbligatori.');
+    }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      throw new Error('Indirizzo email non valido.');
+    }
+
+    const lock = LockService.getScriptLock();
+    lock.waitLock(10000);
+    try {
+      sheet.appendRow([nome, email, partecipazione, comunicazioni, new Date()]);
+    } finally {
+      lock.releaseLock();
+    }
+
+    return ContentService.createTextOutput('OK');
+  } catch (errore) {
+    return ContentService.createTextOutput('ERRORE: ' + errore.message);
+  }
+}

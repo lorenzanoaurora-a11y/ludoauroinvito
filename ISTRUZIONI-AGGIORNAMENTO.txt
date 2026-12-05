@@ -1,0 +1,10 @@
+AGGIORNAMENTO ANIMAZIONE AURO E LUDO
+
+1. Estrai questo ZIP.
+2. Carica su Ship.page il contenuto della cartella auro-e-ludo-site, mantenendo la cartella assets.
+3. Sovrascrivi la versione precedente del sito.
+4. Prova l'apertura da un browser in finestra anonima e da smartphone.
+
+La sequenza ora precarica gli stati grafici e usa dissolvenze sovrapposte, con pause sincronizzate al video di riferimento. Le immagini originali esportate da Figma restano invariate.
+Nota: poiché i PDF contengono stati statici e non i livelli vettoriali/curve native del prototipo, la replica usa transizioni tra gli stati esportati e non può essere identica pixel per pixel ai keyframe originali di Figma.
+Il link Apps Script e il modulo RSVP restano invariati.

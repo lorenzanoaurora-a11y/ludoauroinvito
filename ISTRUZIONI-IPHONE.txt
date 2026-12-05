@@ -1,0 +1,5 @@
+ADATTAMENTO IPHONE
+- iPhone in verticale: busta e schede sono ritagliate dalla grafica originale a tutto schermo; REGISTRATI, frecce e pallini sono pulsanti nativi in basso. Si puo' anche scorrere le schede con uno swipe.
+- iPhone in orizzontale e computer: resta il layout originale.
+- Il modulo usa testo a 16px, cosi' Safari non ingrandisce la pagina quando si tocca un campo.
+- Carica su Ship.page index.html + cartella assets (sovrascrivi) e prova da Safari.

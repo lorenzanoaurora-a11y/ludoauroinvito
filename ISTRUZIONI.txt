@@ -1,0 +1,22 @@
+AURO E LUDO — INVITO INTERATTIVO
+
+Il file index.html utilizza gli 8 PDF esportati da Figma, convertiti in PNG e mantenuti come immagini di sfondo per preservare la grafica originale.
+
+COME PROVARLO
+1. Estrai tutta la cartella ZIP.
+2. Apri index.html con un browser.
+3. Clicca la busta per passare alle fasi di apertura e poi entrare nelle tre schede.
+4. Clicca REGISTRATI per aprire il modulo sovrapposto.
+
+IMPORTANTE — GOOGLE APPS SCRIPT
+Il modulo invia i campi al deployment Apps Script indicato nel file HTML. Il codice Apps Script precedente dell'utente rendeva obbligatoria l'email, mentre nel design Figma è opzionale. Prima della pubblicazione definitiva, aggiornare lo script con il codice fornito in chat e creare un nuovo deployment/versione.
+
+La richiesta fetch usa mode:no-cors: il browser non può leggere la risposta del server, quindi il messaggio di conferma sul sito indica che la richiesta è stata inviata dal browser, non certifica da solo che la riga sia stata scritta nel foglio. Eseguire un invio di prova e controllare il Google Fogli.
+
+Per pubblicare il sito serve caricare index.html e la cartella assets mantenendo la stessa struttura su un hosting statico HTTPS.
+
+AGGIORNAMENTO SCRIPT (EMAIL FACOLTATIVA)
+Nel progetto Apps Script sostituire la funzione doPost con il contenuto del file apps-script-doPost.txt, salvare e fare Deploy > Manage deployments > Edit (matita) > Version: New version > Deploy. Mantenere l'URL /exec aggiornato nel file index.html se Google restituisce un URL diverso.
+
+Nel Google Fogli la prima riga deve contenere:
+Nome e cognome | Email | Partecipazione | Comunicazioni | Data iscrizione
